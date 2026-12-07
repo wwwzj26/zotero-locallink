@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero LocalLink · 本地文献关联助手",
+  "version": "1.1.3",
+  "description": "离线识别 PDF 参考文献，在 Zotero 中查看和跳转库内引文层级。",
+  "author": "LocalLink",
+  "applications": {
+    "zotero": {
+      "id": "locallink@zotero-local",
+      "update_url": "https://127.0.0.1:1/locallink-updates.json",
+      "strict_min_version": "10.0",
+      "strict_max_version": "10.*"
+    }
+  }
+}

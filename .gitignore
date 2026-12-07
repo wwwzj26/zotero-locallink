@@ -1,0 +1,9 @@
+dist/
+test-run/
+__pycache__/
+*.pyc
+*.xpi
+*.log
+*.sqlite*
+.env
+.env.*

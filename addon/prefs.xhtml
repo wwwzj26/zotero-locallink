@@ -1,0 +1,34 @@
+<vbox id="locallink-preferences" xmlns:html="http://www.w3.org/1999/xhtml">
+  <groupbox>
+    <label><html:h2>LocalLink 本地文献关联</html:h2></label>
+    <html:label><html:input id="locallink-highlight" type="checkbox"/> 自动高亮库内参考文献</html:label>
+    <html:label><html:input id="locallink-live" type="checkbox"/> 启用实时文献匹配</html:label>
+    <html:label><html:input id="locallink-background" type="checkbox"/> 在后台自动解析新增及变更 PDF</html:label>
+    <html:label><html:input id="locallink-sync" type="checkbox"/> 将高置信度引用同步至 Zotero 原生关联条目</html:label>
+    <html:label>高亮颜色 <html:input id="locallink-color" type="color"/></html:label>
+    <html:label>匹配严格程度 <html:select id="locallink-strictness">
+      <html:option value="strict">严格（默认）</html:option>
+      <html:option value="balanced">平衡</html:option>
+    </html:select></html:label>
+    <html:label>并发解析数量 <html:select id="locallink-concurrency">
+      <html:option value="1">1</html:option>
+      <html:option value="2">2</html:option>
+      <html:option value="3">3</html:option>
+    </html:select></html:label>
+  </groupbox>
+  <groupbox>
+    <label><html:h2>扫描状态</html:h2></label>
+    <html:div id="locallink-status" role="status" style="white-space: pre-wrap"/>
+    <hbox>
+      <button id="locallink-scan" label="扫描全部"/>
+      <button id="locallink-pause" label="暂停"/>
+      <button id="locallink-resume" label="继续"/>
+      <button id="locallink-cancel" label="取消"/>
+      <button id="locallink-clear" label="清理缓存"/>
+    </hbox>
+    <html:details>
+      <html:summary>最近的本地错误日志</html:summary>
+      <html:pre id="locallink-log" style="max-height: 160px; overflow: auto; white-space: pre-wrap"/>
+    </html:details>
+  </groupbox>
+</vbox>

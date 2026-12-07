@@ -1,0 +1,344 @@
+#zotero-items-pane:has(> #locallink-hierarchy:not([hidden])) {
+  position: relative;
+}
+
+#zotero-items-pane:has(> #locallink-hierarchy:not([hidden])) > #zotero-items-tree {
+  visibility: hidden;
+}
+
+#locallink-hierarchy[hidden] {
+  display: none;
+}
+
+#locallink-hierarchy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--material-background, Canvas);
+  color: var(--fill-primary, CanvasText);
+  font: message-box;
+  --ll-surface: var(--material-background, Canvas);
+  --ll-header-surface: var(--material-toolbar, Canvas);
+  --ll-rule: var(--fill-quinary, color-mix(in srgb, CanvasText 14%, transparent));
+  --ll-guide: color-mix(in srgb, CanvasText 24%, transparent);
+  --ll-hover: color-mix(in srgb, CanvasText 6%, var(--ll-surface));
+  --ll-indent-step: 22px;
+  --ll-row-height: 30px;
+}
+
+#locallink-hierarchy .ll-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  padding: 5px 8px;
+  border-block-end: 1px solid var(--ll-rule);
+  background: var(--material-toolbar, Canvas);
+}
+
+#locallink-hierarchy :is(button, select) {
+  font: inherit;
+}
+
+#locallink-hierarchy .ll-toolbar button[aria-pressed="true"] {
+  background: var(--ll-hover);
+  border-color: var(--fill-tertiary, GrayText);
+}
+
+#locallink-hierarchy .ll-scroll {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  outline-offset: -2px;
+}
+
+#locallink-hierarchy .ll-rows {
+  position: relative;
+  min-inline-size: max(100%, var(--ll-table-width, 0px));
+}
+
+#locallink-hierarchy .ll-column-head {
+  display: grid;
+  grid-template-columns: var(--ll-columns, 1fr);
+  position: sticky;
+  z-index: 4;
+  inset-block-start: 0;
+  min-inline-size: max(100%, var(--ll-table-width, 0px));
+  background: var(--ll-header-surface);
+  border-block-end: 1px solid var(--ll-rule);
+}
+
+#locallink-hierarchy .ll-column-head[hidden] {
+  display: none;
+}
+
+#locallink-hierarchy .ll-column-header {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  overflow: hidden;
+  min-inline-size: 0;
+  height: 28px;
+  padding-inline: 8px 10px;
+  white-space: nowrap;
+  user-select: none;
+  cursor: grab;
+}
+
+#locallink-hierarchy .ll-column-header > .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#locallink-hierarchy .ll-resizer {
+  position: absolute;
+  z-index: 3;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 9px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+#locallink-hierarchy .ll-resizer::after {
+  position: absolute;
+  content: "";
+  inset-block: 4px;
+  inset-inline-end: 1px;
+  border-inline-end: 1px solid var(--ll-rule);
+}
+
+#locallink-hierarchy .ll-resizer:is(:hover, :focus-visible)::after,
+#locallink-hierarchy[data-resizing-column] .ll-resizer:focus::after {
+  border-color: var(--fill-secondary, GrayText);
+}
+
+#locallink-hierarchy .ll-resizer:focus-visible {
+  outline-offset: -2px;
+}
+
+#locallink-hierarchy[data-resizing-column] .ll-scroll {
+  cursor: col-resize;
+  user-select: none;
+}
+
+#locallink-hierarchy .ll-column-header[data-drop="before"] {
+  box-shadow: inset 2px 0 var(--fill-secondary, GrayText);
+}
+
+#locallink-hierarchy .ll-column-header[data-drop="after"] {
+  box-shadow: inset -2px 0 var(--fill-secondary, GrayText);
+}
+
+#locallink-hierarchy .ll-row {
+  position: absolute;
+  inset-inline: 0;
+  height: var(--ll-row-height);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--ll-columns, 1fr);
+  --ll-row-surface: var(--ll-surface);
+  background: var(--ll-row-surface);
+  border-block-end: 1px solid color-mix(in srgb, CanvasText 8%, transparent);
+}
+
+#locallink-hierarchy .ll-column {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  overflow: hidden;
+  padding-inline: 8px;
+}
+
+#locallink-hierarchy .ll-title-column {
+  gap: 4px;
+}
+
+#locallink-hierarchy[data-pin-title] :is(.ll-title-column, .ll-column-header[data-primary]) {
+  position: sticky;
+  z-index: 2;
+  inset-inline-start: 0;
+  background: var(--ll-row-surface, var(--ll-header-surface));
+  box-shadow: 1px 0 var(--ll-rule);
+}
+
+#locallink-hierarchy .ll-column > .cell,
+#locallink-hierarchy .ll-heading > .cell {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  min-inline-size: 0;
+}
+
+#locallink-hierarchy :is(.cell-text, .ll-column > .cell) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#locallink-hierarchy .ll-column > .cell:not(:has(*)) {
+  display: block;
+}
+
+#locallink-hierarchy .item-icon,
+#locallink-hierarchy .colored-tag-swatches {
+  flex-shrink: 0;
+  margin-inline-end: 4px;
+}
+
+#locallink-hierarchy .ll-row[data-depth="1"] {
+  --ll-row-surface: color-mix(in srgb, CanvasText 3%, var(--ll-surface));
+}
+
+#locallink-hierarchy .ll-row[data-depth="1"] .ll-title :is(.cell-text, .cell-text > span) {
+  font-weight: 600;
+}
+
+#locallink-hierarchy .ll-row:hover {
+  --ll-row-surface: var(--ll-hover);
+}
+
+#locallink-hierarchy .ll-row[aria-selected="true"] {
+  --ll-row-surface: color-mix(in srgb, AccentColor 18%, var(--ll-surface));
+  box-shadow: inset 2px 0 AccentColor;
+}
+
+#locallink-hierarchy .ll-row[data-context] .ll-title {
+  opacity: .68;
+}
+
+#locallink-hierarchy .ll-expand {
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  inline-size: 16px;
+  block-size: 20px;
+  flex: 0 0 16px;
+  line-height: 20px;
+  padding: 0;
+  text-align: center;
+}
+
+#locallink-hierarchy button.ll-expand:hover {
+  background: var(--ll-hover);
+}
+
+#locallink-hierarchy :is(.ll-expand, .ll-pieces):enabled:active {
+  background: var(--fill-quinary, var(--ll-hover));
+}
+
+#locallink-hierarchy .ll-tree-guides {
+  position: relative;
+  align-self: stretch;
+  flex: 0 0 calc(var(--ll-guide-count) * var(--ll-indent-step));
+  margin-inline-end: -4px;
+  pointer-events: none;
+}
+
+#locallink-hierarchy .ll-guide-line {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--ll-guide-level) * var(--ll-indent-step) + 8px);
+  border-inline-start: 1px solid var(--ll-guide);
+}
+
+#locallink-hierarchy .ll-guide-line[data-elbow]:not([data-continues]) {
+  inset-block-end: 50%;
+}
+
+#locallink-hierarchy .ll-guide-line[data-elbow]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--ll-row-height) / 2 - 1px);
+  inset-inline-start: -1px;
+  inline-size: 11px;
+  border-block-start: 1px solid var(--ll-guide);
+}
+
+#locallink-hierarchy .ll-row[data-piece] .ll-guide-line[data-elbow]::after {
+  border-block-start-style: dashed;
+}
+
+#locallink-hierarchy .ll-branch-mark {
+  inline-size: 10px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  opacity: .75;
+}
+
+#locallink-hierarchy .ll-heading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 130px;
+  min-width: 0;
+}
+
+#locallink-hierarchy .ll-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#locallink-hierarchy .ll-item-icon {
+  flex: 0 0 16px;
+}
+
+#locallink-hierarchy .ll-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 29%;
+  opacity: .78;
+}
+
+#locallink-hierarchy .ll-pieces {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+}
+
+#locallink-hierarchy .ll-pieces:disabled {
+  opacity: .6;
+}
+
+#locallink-hierarchy .ll-pieces:enabled:is(:hover, [aria-expanded="true"]) {
+  background: var(--ll-hover);
+}
+
+#locallink-hierarchy .ll-status {
+  padding: 5px 8px;
+  border-block-start: 1px solid var(--ll-rule);
+  overflow-wrap: anywhere;
+}
+
+#locallink-hierarchy .ll-column-measure {
+  position: fixed;
+  inset: 0 auto auto 0;
+  inline-size: max-content;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#locallink-hierarchy .ll-column-measure > :is(.ll-column, .ll-column-header) {
+  inline-size: max-content;
+}
+
+#locallink-hierarchy .ll-column-measure .ll-meta {
+  max-inline-size: none;
+}
