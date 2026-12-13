@@ -37,7 +37,7 @@ async function exerciseHierarchy({ z, app, main, wait, assert, test, add, attach
   const qPDF = await attach(q, "hierarchy-q.pdf");
   await inCategory(first);
   await wait(() => app.index.docs.has(aPDF.id) && app.index.docs.has(qPDF.id), "background parsed hierarchy fixtures");
-  view.switch.doCommand();
+  view.hierarchyMode.click();
   await wait(() => view.visible && node(a) && node(c) && node(j) && rendered(node(j)), "isolated and uncited items are roots in live view");
   test.push("unrelated items are roots");
   assert(main.getComputedStyle(native).visibility === "hidden" && view.panel.getBoundingClientRect().width > 0,
@@ -221,10 +221,10 @@ async function exerciseHierarchy({ z, app, main, wait, assert, test, add, attach
   await inCategory(first);
   await wait(() => node(b, c), "returning to category restores previous expansion");
 
-  view.switch.doCommand();
+  view.listMode.click();
   await wait(() => !view.visible && main.getComputedStyle(native).visibility === "visible", "return to untouched ordinary item list");
   assert(pane.getSortedItems().some(item => item.id === j.id), "ordinary Zotero list works after switching");
-  view.switch.doCommand();
+  view.hierarchyMode.click();
   await wait(() => view.visible && node(b, c), "reopen hierarchy with expansion intact");
   await wait(() => clip(b), "root paperclip rendered");
   clip(b).click();

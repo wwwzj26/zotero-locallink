@@ -1,3 +1,83 @@
+#locallink-hierarchy-switch {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-inline-size: 0;
+  padding: 3px 8px;
+  background: var(--material-toolbar, Canvas);
+  border-block-end: var(--material-border-quarternary, 1px solid GrayText);
+  color: var(--fill-primary, CanvasText);
+  font: message-box;
+}
+
+#locallink-hierarchy-switch .ll-mode-group {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--fill-quinary, GrayText);
+  border-radius: 6px;
+}
+
+#locallink-hierarchy-switch button {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-inline-size: 90px;
+  min-block-size: 24px;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+#locallink-hierarchy-switch button::before {
+  content: "";
+  flex: 0 0 14px;
+  block-size: 14px;
+  background: currentColor;
+  mask: var(--ll-mode-icon) center / contain no-repeat;
+}
+
+#locallink-hierarchy-switch .ll-mode-list {
+  --ll-mode-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M5 3.5h7M5 7h7M5 10.5h7M2 3.5h.1M2 7h.1M2 10.5h.1' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+#locallink-hierarchy-switch .ll-mode-tree {
+  --ll-mode-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2.5h9M3 4.5v6.75h3M3 7h3m2 0h4m-4 4.25h4' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+#locallink-hierarchy-switch button:not(:disabled):hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+#locallink-hierarchy-switch button[aria-pressed="true"] {
+  border-color: var(--fill-quinary, GrayText);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-weight: 600;
+}
+
+#locallink-hierarchy-switch button:focus-visible {
+  outline: 2px solid var(--highlight-accent, Highlight);
+  outline-offset: -2px;
+}
+
+#locallink-hierarchy-switch button:disabled {
+  color: var(--fill-tertiary, GrayText);
+}
+
+@media (forced-colors: active) {
+  #locallink-hierarchy-switch button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+}
+
 #zotero-items-pane:has(> #locallink-hierarchy:not([hidden])) {
   position: relative;
 }

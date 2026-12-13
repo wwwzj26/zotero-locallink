@@ -26,6 +26,8 @@ if (values[1]) {
     await main.ZoteroPane.collectionsView.selectCollection(ids.hierarchy.collection);
     await wait(() => app.hierarchy.visible && app.hierarchy.scopeKey === ids.hierarchy.scopeKey &&
       app.hierarchy.rows.some(row => row.key === ids.hierarchy.path), "restart: hierarchy and category expansion restored");
+    assert(app.hierarchy.hierarchyMode.getAttribute("aria-pressed") === "true" &&
+      app.hierarchy.listMode.getAttribute("aria-pressed") === "false", "restart: mode selection restored on the buttons");
     if (ids.hierarchy.piece) {
       assert(app.hierarchy.rowByKey.has(ids.hierarchy.piece), "restart: inline attachment expansion restored");
     }
@@ -240,6 +242,8 @@ try {
 } finally { main.confirm = originalConfirm; }
 assert(!a.relatedItems.includes(b.key) && !b.relatedItems.includes(a.key) && a.relatedItems.includes(outside.key),
   "undo removes only the plugin-owned relation from both directions");
+main.Zotero_Tabs.select("zotero-pane");
+await exerciseModeSwitch({ app, main, wait, assert, work: values[0] });
 const hierarchy = await exerciseHierarchy({ z, app, main, wait, assert, test, add, attach, reader });
 await IOUtils.writeJSON(dataPath(), { a: a.id, aPDF: aPDF.id, b: b.id, hierarchy });
 await addon.disable();

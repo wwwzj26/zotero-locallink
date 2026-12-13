@@ -23,7 +23,7 @@ async function exerciseColumns({ z, app, main, wait, assert, test, parent, child
     await wait(() => nativeLabel(key), "native column visible: " + key);
   };
   const mode = async expanded => {
-    if (view.enabled !== expanded) view.switch.doCommand();
+    if (view.enabled !== expanded) (expanded ? view.hierarchyMode : view.listMode).click();
     await wait(() => view.visible === expanded, "switching actual list display mode");
   };
   const initialDisplay = "local badge";

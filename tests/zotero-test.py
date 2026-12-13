@@ -191,7 +191,8 @@ def run_harness(args, work, profile):
             "legacy.version = previous.installed[0].version;"
         )
     scenario = "\n".join(Path(__file__).with_name(name).read_text(encoding="utf8")
-                         for name in ("hierarchy-ui-integration.js", "columns-integration.js", "hierarchy-integration.js", "integration.js"))
+                         for name in ("switch-integration.js", "hierarchy-ui-integration.js", "columns-integration.js",
+                                      "hierarchy-integration.js", "integration.js"))
     payload.write_text("""
     (async () => {
       const target = """ + json.dumps(str(result)) + """;

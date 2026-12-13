@@ -53,12 +53,8 @@
       const sheetInstance = Services.uuid.generateUUID().toString().slice(1, -1);
       this.style.href = "chrome://zotero-locallink/content/hierarchy.css?instance=" + sheetInstance;
       this.doc.documentElement.append(this.style);
-      this.switch = this.doc.createXULElement("toolbarbutton");
-      this.switch.id = "locallink-hierarchy-switch";
-      this.switch.setAttribute("type", "checkbox");
-      this.switch.setAttribute("tooltiptext", "切换普通列表和引文层级");
-      this.switch.addEventListener("command", () => this.setEnabled(!this.enabled));
-      toolbar.insertBefore(this.switch, this.doc.getElementById("zotero-tb-search-spinner"));
+      this.switch = this.buildSwitch();
+      host.before(this.switch);
 
       this.panel = this.element("section", "", "locallink-hierarchy");
       this.panel.setAttribute("aria-label", "引文层级");
@@ -114,6 +110,29 @@
 
     run(action) {
       return Promise.resolve().then(action).catch(error => this.app.addLog(error));
+    }
+
+    buildSwitch() {
+      const row = this.element("div", "", "locallink-hierarchy-switch");
+      const group = this.element("div", "", "", "ll-mode-group");
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", "文献列表视图");
+      const option = (name, type, enable) => {
+        const button = this.element("button", "", "", "ll-mode-" + type);
+        button.type = "button";
+        button.title = "切换到" + name;
+        button.setAttribute("aria-pressed", String(!enable));
+        button.append(this.element("span", name));
+        button.addEventListener("click", () => {
+          if (!this.hierarchyMode.disabled && !!this.enabled !== enable) this.setEnabled(enable);
+        });
+        group.append(button);
+        return button;
+      };
+      this.listMode = option("普通列表", "list", false);
+      this.hierarchyMode = option("引文层级", "tree", true);
+      row.append(group);
+      return row;
     }
 
     buildControls() {
@@ -219,9 +238,11 @@
       const groups = this.tree.collectionTreeRows;
       const supported = groups.length > 0 && groups.every(group => group.ref?.libraryID &&
         !group.isTrash() && !group.isDuplicates() && !group.isFeedsOrFeed() && !group.isShare() && !group.isBucket());
-      this.switch.disabled = !supported;
-      this.switch.setAttribute("label", this.enabled && supported ? "引文层级" : "普通列表");
-      this.switch.checked = !!(this.enabled && supported);
+      const hierarchyActive = !!(this.enabled && supported);
+      this.listMode.setAttribute("aria-pressed", String(!hierarchyActive));
+      this.hierarchyMode.setAttribute("aria-pressed", String(hierarchyActive));
+      this.hierarchyMode.disabled = !supported;
+      this.hierarchyMode.title = supported ? "切换到引文层级" : "此视图仅支持普通列表";
       if (!this.enabled || !supported) { this.setVisible(false); return; }
       this.setVisible(true);
       const key = groups.map(group => group.id).join("|");
