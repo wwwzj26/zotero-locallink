@@ -1,6 +1,28 @@
 # Zotero LocalLink 本地文献关联助手
 
-LocalLink 读取 Zotero 里的本机 PDF，在参考文献区识别已经入库的文献。阅读器用浅绿色覆盖层标出对应文字，文献详情栏提供「本文引用」和「引用本文」。匹配和解析在 Zotero 进程内完成，PDF 解析使用 Zotero 随附的 PDF.js worker。
+[![Zotero 中文社区 · 已收录](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
+[![最新 GitHub Release](https://img.shields.io/github/v/release/wwwzj26/zotero-locallink?label=Release)](https://github.com/wwwzj26/zotero-locallink/releases/latest)
+[![GitHub Release 累计下载量](https://img.shields.io/github/downloads/wwwzj26/zotero-locallink/total?label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD)](https://github.com/wwwzj26/zotero-locallink/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/wwwzj26/zotero-locallink?label=Stars)](https://github.com/wwwzj26/zotero-locallink/stargazers)
+[![兼容 Zotero 10.x](https://img.shields.io/badge/Zotero-10.x-bf2230)](#缓存离线与兼容性)
+[![免费使用](https://img.shields.io/badge/%E4%BB%B7%E6%A0%BC-%E5%85%8D%E8%B4%B9-287a50)](#免费使用与隐私)
+
+LocalLink 在 Zotero 本机解析 PDF 的参考文献，自动匹配已入库条目。你可以展开多级引文、查看「本文引用」和「引用本文」，也可以从 PDF 高亮直接跳到相关文献。
+
+**[下载最新版 XPI](https://github.com/wwwzj26/zotero-locallink/releases/latest)** · [安装与使用](#安装使用和卸载) · [中文社区插件商店](https://zotero-chinese.com/plugins/)
+
+## 核心功能
+
+- **引文层级排列**　按引用方向展开多级文献，也可独立展开每条文献的 PDF、附件和笔记。
+- **参考文献高亮跳转**　阅读器标出能在本地库中找到的参考文献，点击高亮即可打开对应 PDF 或定位 Zotero 条目。
+- **本地自动关联**　使用 Zotero 随附的 PDF.js 解析 PDF，按 DOI、标题等信息匹配文献，随着文献导入或修改更新正向和反向引文关系。
+- **Style 兼容**　层级视图在能对应 Zotero 原生行时复用其渲染，可显示 Style 的期刊标签、阅读状态等自定义列，也可随时切回普通列表。
+
+## 界面截图
+
+![深色主题：引文层级已选中，显示范围、共享引用和排序工具](docs/images/locallink-view-modes-dark.png)
+
+![浅色主题：普通列表已选中，上方搜索框保持可见](docs/images/locallink-view-modes-light.png)
 
 ## 安装、使用和卸载
 
@@ -45,6 +67,10 @@ LocalLink 所有现有功能均免费，无订阅、买断、用量收费或付�
 - PDF 必须有可用文本层。扫描件先 OCR。无明确参考文献节标题、复杂混排、加密、特殊排版或大于 160 MB 的 PDF 可能被跳过或只识别部分条目。格式支持为启发式匹配，未逐一认证所有期刊和 CSL 样式。
 - 如果在 Zotero 外部覆盖一个已有的链接 PDF，使用右键「重新解析选中文献」可以立即更新缓存。后台扫描或再次打开 PDF 时也会检查附件文件的变化。
 - 阅读器接入参考了 [Reference Linker](https://github.com/ottersem/zotero-reference-linker) 的公开思路与 [Zotero 插件文档](https://www.zotero.org/support/dev/zotero_7_for_developers)。
+
+## 社区收录
+
+LocalLink 已收录于 Zotero 中文社区插件商店，分类为「界面交互」和「阅读器增强」。[插件页面](https://zotero-chinese.com/plugins/wwwzj26/zotero-locallink) · [插件商店](https://zotero-chinese.com/plugins/) · [收录记录 PR #470](https://github.com/zotero-chinese/zotero-plugins/pull/470)
 
 ## 从源码构建与维护
 
